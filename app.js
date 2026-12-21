@@ -52,54 +52,6 @@ const hint=action('直接看線索',reveal)
 all('#goals button').forEach(b=>{b.setAttribute('aria-pressed','false');b.onclick=()=>{const active=b.getAttribute('aria-pressed')==='true';b.setAttribute('aria-pressed',!active);const g=$('#goal'),lines=g.value.split('\n').filter(v=>v&&v!==b.textContent);if(!active)lines.push(b.textContent);g.value=lines.join('\n');result.hidden=true}})
 brief.addEventListener('input',()=>result.hidden=true)
 if(!motion.matches&&'IntersectionObserver' in window){let io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.animate([{opacity:0,transform:'translateY(30px)'},{opacity:1,transform:'none'}],{duration:600});io.unobserve(e.target)}}),{threshold:.12});all('.journey,.case-intro,.process-grid,.contact-grid').forEach(el=>io.observe(el))}
-const steps=all('.steps details')
-steps.forEach(step=>step.ontoggle=()=>{if(step.open)steps.forEach(s=>{if(s!==step)s.open=false})})
-const hunt=$('#hunt'),scenes=all('.scene'),quest=$('#quest'),options=$('#options'),response=$('#response'),hint=$('#hint')
-const missions=[
- {prompt:'延畢醬的報告糊掉了！點出照片裡的兩盒桌遊。',tip:'找找延畢牲桌面上的小木架。',box:[.055,.51,.36,.70],ask:'哪一盒的封面上有三位獵人？',choices:['審判天使有選擇障礙','聖物獵影'],answer:1,miss:'看看紅色盒子上的三張臉。',win:'找到了《聖物獵影》！報告補好了，該去找 Aria 了。'},
- {prompt:'Aria 要上台了！點出背板上的 WotaBeats 標誌。',tip:'在璐光背板上方找一組斜體英文字。',box:[.29,0,.60,.16],ask:'照著標誌從左到右，應援棒要亮哪兩色？',choices:['藍綠＋粉紅','粉紅＋黃','紫＋藍綠'],answer:0,miss:'看字母 W 和最後一個 s 的顏色。',win:'應援成功！你從桌遊封面找回了作品名，也從標誌認出了 WotaBeats 的主題色。'}
-]
-let stage=0,closeup=false,solved=false
-function positionHunt(){hunt.scrollIntoView({block:'center',behavior:motion.matches||matchMedia('(max-width:760px)').matches?'instant':'smooth'})}
-function round(n){
- stage=n;closeup=solved=false
- $('#stand').textContent=n?'璐光遊戲工作室':'延畢牲遊戲研究所'
- scenes.forEach((s,i)=>s.classList.toggle('current',i===n))
- scenes.forEach((s,i)=>{s.classList.remove('near','suggest');s.classList.toggle('passed',i<n)})
- $('#count').textContent='0'+n+' / 02'
- quest.textContent=missions[n].prompt;options.replaceChildren();response.textContent='';hint.hidden=false
-}
-function option(label,fn){return action(label,fn,options)}
-function inspect(){
- const m=missions[stage],scene=scenes[stage]
- scene.classList.remove('suggest');scene.classList.add('near')
- closeup=true;hint.hidden=true;quest.textContent=m.ask;response.textContent=''
- options.replaceChildren()
- m.choices.forEach((t,j)=>option(t,()=>{
- if(j!==m.answer){response.textContent=m.miss;return}
- solved=true;scene.classList.add('passed');response.textContent='';quest.textContent=m.win
- $('#count').textContent='0'+(stage+1)+' / 02'
- options.replaceChildren()
- if(!stage)option('前往第二攤 →',()=>round(1))
- else {option('查看完整案例',e=>{e.stopPropagation();location.hash='case'});option('再玩一次',()=>round(0))}
- }))
- option('看全景',()=>round(stage))
-}
-scenes.forEach((s,i)=>s.onclick=e=>{
- if(solved)return
- if(closeup){round(stage);return}
- const m=missions[stage],r=s.querySelector('img').getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,[l,t,right,b]=m.box
- if(i===stage&&(!e.detail||(x>=l&&x<=right&&y>=t&&y<=b)))inspect()
- else response.textContent=m.tip
-})
-hint.onclick=()=>{scenes[stage].classList.add('suggest');response.textContent=missions[stage].tip}
-$('#play').onclick=()=>{hunt.focus({preventScroll:true});if(!closeup)response.textContent='直接點照片找線索，需要幫忙時可以按提示。';positionHunt()}
-round(0)
-hunt.addEventListener('click',()=>{
- const frame=hunt.getBoundingClientRect()
- if(frame.top<$('.nav').getBoundingClientRect().bottom||frame.bottom>window.innerHeight)positionHunt()
-})
-
 const menu=$('#menu')
 function toggleMenu(open){
  menu.setAttribute('aria-expanded',String(open))
