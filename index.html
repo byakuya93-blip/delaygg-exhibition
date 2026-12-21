@@ -1,4 +1,30 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="延畢牲遊戲研究所客製化展場實境解謎設計，讓顧客主動探索品牌、產品與攤位。"><title>展場互動行銷服務｜延畢牲遊戲研究所</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="play.css?v=8"></head>
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="延畢牲遊戲研究所客製化展場實境解謎設計，讓顧客主動探索品牌、產品與攤位。"><title>展場互動行銷服務｜延畢牲遊戲研究所</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="play.css?v=8"><style>
+#service .journey{display:block}
+#service .intro{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:end}
+#service .intro h2{margin:0}
+#service .intro>p{max-width:30em;color:#c8dccf;line-height:1.8;font-size:1.08rem}
+#service .path{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin:48px 0 0;padding:0;list-style:none;counter-reset:stage}
+.path li{position:relative;counter-increment:stage}
+.path .node{width:64px;height:64px;display:grid;place-items:center;border-radius:50%;background:var(--green);color:#10291f}
+.path svg{width:34px;height:34px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.path h3{font-size:clamp(20px,1.75vw,28px);line-height:1.45;margin:20px 0 8px;color:white}
+.path h3:before{content:'0' counter(stage);font:700 16px monospace;color:var(--green);margin-right:10px}
+#service .path p{color:#c8dccf;line-height:1.7;font-size:16px}
+.path li:not(:last-child):before,.path li:not(:last-child):after{content:'';position:absolute}
+.path li:not(:last-child):before{height:2px;top:31px;left:82px;right:calc(-16.666% + 18px);background:linear-gradient(90deg,#719d51,var(--green))}
+.path li:not(:last-child):after{width:10px;height:10px;top:26px;right:calc(-16.666% + 18px);border:solid var(--green);border-width:2px 2px 0 0;transform:rotate(45deg)}
+@media(max-width:800px){
+#service .intro{display:block}
+#service .intro>p{margin-top:16px;font-size:16px}
+#service .path{grid-template-columns:1fr;gap:32px;margin-top:32px}
+.path li{padding-left:66px;min-height:76px}
+.path .node{position:absolute;left:0;top:0;width:48px;height:48px}
+.path svg{width:27px;height:27px}
+.path h3{margin:0 0 5px;font-size:clamp(18px,5vw,22px)}
+.path li:not(:last-child):before{width:2px;height:auto;top:57px;left:23px;bottom:-19px;background:linear-gradient(#719d51,var(--green))}
+.path li:not(:last-child):after{left:18px;top:auto;bottom:-19px;transform:rotate(135deg)}
+}
+</style></head>
 <body><header class="nav"><div class="wrap nav-inner"><a href="#top" class="brand" aria-label="延畢牲遊戲研究所首頁"><img src="logo.webp" alt="延畢牲遊戲研究所 Delay Graduation Games"></a><nav id="links"><a href="#top">展場體驗</a><a class="mobileLink" href="#industries">產業試玩</a><a href="#service">服務設計</a><a href="#case">實際案例</a><a href="#process">合作流程</a></nav><a class="button small" href="#contact">合作洽詢 <span>✳</span></a><button id="menu" aria-controls="links" aria-expanded="false" aria-label="網站選單"><span></span></button></div></header>
 <main id="top"><section class="hero"><div class="wrap stage"><div class="pitch">
 <div class="kicker"><i></i>展場互動行銷設計</div>
@@ -15,8 +41,12 @@
 <div id="options"></div><div id="response" role="status"></div>
 </div>
 <div class="explorebar"><a href="#service"><i></i>SCROLL TO EXPLORE</a><a href="#industries">試玩其他產業的題目　↓</a></div></div></section>
-<section id="service" class="section"><div class="wrap journey"><div><span class="eyebrow">服務設計</span><h2>同一個攤位，<br>多一個停下來的理由</h2><p>想讓人看見哪件產品？我們從這個問題開始，把產品特色寫進故事，讓參觀者自己找出答案。</p></div>
-<div class="steps"><details open><summary>先讓人想靠近</summary><p>在展品旁放一個有故事的問題。路過的人掃碼接下任務，手機接手說明玩法。</p></details><details><summary>把視線帶到主打產品</summary><p>答案藏在包裝、規格表或展示螢幕裡。玩家得抬頭看、比較，再回到手機驗證。</p></details><details><summary>讓現場人員接續對話</summary><p>手機負責提示與解答，最後一關可引導玩家到櫃台試用、體驗產品，或前往合作攤位。</p></details></div></div></section><section class="section" id="industries"><div class="wrap"><span class="eyebrow">跨產業模擬體驗</span><h2>換成你的產品，可以怎麼玩？</h2>
+<section id="service" class="section"><div class="wrap journey"><div class="intro"><div><span class="eyebrow">服務設計</span><h2>同一個攤位，<br>多一個停下來的理由</h2></div><p>想讓人看見哪件產品？我們從這個問題開始，把產品特色寫進故事，讓參觀者自己找出答案。</p></div>
+<ol class="path" aria-label="顧客參與流程">
+<li><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5M8 21H3v-5M6 6h4v4H6zM14 6h4v4h-4zM6 14h4v4H6zM14 14h1v2h3v2m-4 0h.1M18 14h.1"/></svg></span><h3>掃碼接任務</h3><p>展品旁的謎題吸引顧客停下腳步。掃碼後，手機帶著他們開始解謎。</p></li>
+<li><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10l2 2 4-4"/></svg></span><h3>看產品找線索</h3><p>顧客比對包裝、規格表或展示畫面，找出產品特色，再用手機驗證答案。</p></li>
+<li><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 14H8l-5 4v-4a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2ZM6 7h6m-6 3h4m9-2h1a2 2 0 0 1 2 2v11l-4-3h-7a2 2 0 0 1-2-2"/></svg></span><h3>通關後到攤位交流</h3><p>最後一關引導顧客到櫃台試用產品，或前往合作攤位，讓現場人員接續介紹。</p></li>
+</ol></div></section><section class="section" id="industries"><div class="wrap"><span class="eyebrow">跨產業模擬體驗</span><h2>換成你的產品，可以怎麼玩？</h2>
 <div class="trials"><button class="pin">農產品展<b>＋</b><span>追查一箱橘子的產地</span></button><button class="pin">科技展<b>＋</b><span>組裝一台分揀機</span></button><button class="pin">資訊展<b>＋</b><span>還原一份雲端報表</span></button><button class="pin">文創展<b>＋</b><span>替角色找回包裝</span></button></div><output id="progress">00 / 04</output></div></section>
 <section id="case" class="section case"><div class="wrap"><div class="section-top"><div><span class="eyebrow">設計案例 · G-EIGHT</span><h2>平行交織的一瞬</h2><p class="case-sub">延畢牲遊戲研究所 × 璐光遊戲工作室</p></div><a class="outline" href="business-kit.pdf" download="平行交織的一瞬_Business_Kit.pdf">下載案例 Business Kit</a></div><div class="case-intro"><figure class="case-poster"><button class="image-open" data-src="poster.webp" aria-label="放大查看完整活動海報"><img src="poster.webp" alt="G-EIGHT 展場限定《平行交織的一瞬》最終版海報"></button><figcaption>實際活動海報</figcaption></figure><div class="case-story"><h3>雙品牌，雙攤位，串成一場解謎</h3><p>將延畢牲的桌遊與璐光的音樂遊戲融入同一段故事。玩家需到兩個攤位尋找答案，才能推進約 20 分鐘的遊戲體驗。</p><dl><div><dt>遊戲形式</dt><dd>手機劇情 × 實境解謎</dd></div><div><dt>合作模式</dt><dd>雙攤位聯動</dd></div><div><dt>設計目標</dt><dd>互相導流・產品認識</dd></div></dl></div></div>
 <div class="experience-head"><div><h3>換你找線索</h3><p>選擇攤位，按「試找現場線索」，在照片上找出題目指向的展品。</p></div></div>
@@ -26,3 +56,4 @@
 <section id="process" class="section light"><div class="wrap"><div class="section-top"><div><span class="eyebrow green">合作方式</span><h2>從一張攤位照開始</h2></div><p>不必先準備遊戲腳本，也不一定要等到攤位搭建完成。提供以下資料，就能開始討論。</p></div><div class="process-grid"><article><h3>攤位空間</h3><p>過往展覽照片，或本次攤位的設計圖、模擬圖。</p></article><article><h3>品牌與產品</h3><p>品牌故事、產品照片、特色與希望被看見的資訊。</p></article><article><h3>活動需求</h3><p>展期、受眾、預期體驗時長與單攤或跨攤位需求。</p></article></div><div class="workflow"><div>需求確認</div><span>·</span><div>故事及謎題設計</div><span>·</span><div>手機互動製作</div><span>·</span><div>測試與展場配置</div></div><p class="note">實際規格、時程與費用依各品牌需求確認。</p></div></section>
 <section id="contact" class="section contact"><div class="wrap contact-grid"><div><span class="eyebrow">合作洽詢</span><h2>下一個展場，<br>換你出題。</h2><p>選擇希望顧客在攤位上完成的動作，再補上展覽資訊，就能產生一份可複製的合作需求單。<div id="goals"><button>比較產品特色</button><button>體驗設備功能</button><button>認識品牌故事</button><button>串聯不同攤位</button></div></p><a class="outline" href="business-kit.pdf" download="平行交織的一瞬_Business_Kit.pdf">取得服務案例 PDF</a></div><form id="brief"><label for="company">企業／品牌名稱</label><input id="company" name="company" placeholder="例：企業或品牌名稱" required><label for="industry">產業類別</label><input id="industry" name="industry" placeholder="例如：農產品、科技、資訊服務…"><div class="form-row"><div><label for="event">展覽名稱</label><input id="event" name="event" placeholder="預計參展的活動"></div><div><label for="date">預計展期</label><input id="date" name="date" placeholder="年／月或尚未確定"></div></div><label for="scope">體驗範圍</label><select id="scope" name="scope"><option>單一攤位</option><option>跨攤位聯動</option><option>整體展區</option><option>尚待討論</option></select><label for="goal">希望參觀者認識什麼？</label><textarea id="goal" name="goal" rows="4" placeholder="例如產品特色、品牌理念、活動資訊…" required></textarea><button class="button full" type="submit">產生合作需求單</button><div id="result" hidden><label for="output">合作需求摘要</label><textarea id="output" rows="8" readonly></textarea><div class="actions"><button class="button small" id="copy" type="button">複製需求單</button><button class="outline small" id="download" type="button">下載文字檔</button></div><p id="status" role="status"></p></div><p class="note">此表單只在你的裝置上整理文字，不會自動送出或收集資料。正式聯絡管道將另行提供。</p></form></div></section></main><footer><div class="wrap foot"><img src="logo.webp" alt="延畢牲遊戲研究所"><p>展場互動行銷・客製化實境解謎設計</p><a href="#top">回到頂端</a></div></footer>
 <dialog id="task" aria-labelledby="mission"><button class="close" aria-label="關閉任務">×</button><div id="game"></div></dialog><dialog id="lightbox"><div class="tools"><button id="zoom">放大細看</button><button class="close" aria-label="關閉圖片">×</button></div><div class="viewer"><img alt="原始素材放大預覽"></div></dialog><script src="app.js?v=8"></script></body></html>
+
